@@ -70,6 +70,8 @@ img { max-width: 100%; height: auto; }
   overflow-y: auto;
 }
 
+.sidebar-content { flex-grow: 1; }
+
 .sidebar .portrait {
   display: block;
   width: 160px;
@@ -118,21 +120,19 @@ img { max-width: 100%; height: auto; }
 .nav a:hover { background: #eef5f2; color: var(--accent); text-decoration: none; }
 .nav a.active { background: var(--accent); color: #fff; }
 
-.sidebar .contact {
-  margin-top: auto;          /* pushed to bottom when there is room */
+.sidebar-bottom {
   padding-top: 18px;
   border-top: 1px solid var(--line);
   text-align: center;
 }
-.sidebar .email {
+.sidebar-bottom .email {
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 13.5px;
   color: var(--ink-soft);
   margin: 0 0 10px;
 }
-.sidebar .email .fa { color: var(--accent); margin-right: 4px; }
+.sidebar-bottom .email .fa { color: var(--accent); margin-right: 4px; }
 .social { margin: 0; padding: 0; list-style: none; }
-.social li { display: inline-block; }
 .social a {
   display: inline-block;
   width: 34px; height: 34px;
@@ -325,6 +325,17 @@ p { margin: 0 0 16px; }
   cursor: pointer;
 }
 
+/* ---------- Footer ---------- */
+.foot {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 18px 24px 26px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
 /* ---------- Responsive: <= 900px ---------- */
 @media (max-width: 900px) {
   .shell { display: block; padding: 0; max-width: none; }
@@ -357,14 +368,4 @@ p { margin: 0 0 16px; }
   .content { padding: 70px 14px 40px; }
   .pub-entry { flex-direction: column; gap: 2px; }
   h1 { font-size: 26px; }
-}
-
-/* ---------- Footer ---------- */
-.foot {
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 18px 24px 26px;
-  font-size: 13px;
-  color: var(--ink-soft);
-  text-align: center;
 }

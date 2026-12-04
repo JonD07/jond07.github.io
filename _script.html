@@ -1,19 +1,49 @@
-
 <script>
-	document.addEventListener("DOMContentLoaded", function () {
-	  const buttons = document.querySelectorAll(".collapsible");
-	  const contents = document.querySelectorAll(".collapsible-content");
-	
-	  buttons.forEach((button, index) => {
-		button.addEventListener("click", () => {
-		  contents.forEach((content, i) => {
-			if (i === index) {
-			  content.style.display = content.style.display === "block" ? "none" : "block";
-			} else {
-			  content.style.display = "none";
-			}
-		  });
-		});
-	  });
-	});
+// Collapsible research threads: only one open at a time.
+document.addEventListener("DOMContentLoaded", function () {
+  const buttons = document.querySelectorAll(".collapsible");
+  const contents = document.querySelectorAll(".collapsible-content");
+
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      const isOpen = contents[index].style.display === "block";
+      contents.forEach((content, i) => {
+        content.style.display = (i === index && !isOpen) ? "block" : "none";
+        buttons[i].classList.toggle("active", i === index && !isOpen);
+      });
+    });
+  });
+});
+
+// Mobile drawer.
+document.addEventListener("DOMContentLoaded", function () {
+  const sidebar = document.getElementById("sidebar");
+  const btn = document.getElementById("menuBtn");
+  if (btn && sidebar) {
+    btn.addEventListener("click", () => sidebar.classList.toggle("open"));
+    document.addEventListener("click", (e) => {
+      if (sidebar.classList.contains("open") && !sidebar.contains(e.target) && e.target !== btn) {
+        sidebar.classList.remove("open");
+      }
+    });
+  }
+});
+
+// Image lightbox (used by the portrait and research figures).
+function onClick(img) {
+  const lb = document.createElement("div");
+  lb.className = "lightbox";
+  lb.innerHTML = '<img src="' + img.src + '" alt="' + (img.alt || "") + '">';
+  lb.addEventListener("click", () => lb.remove());
+  document.body.appendChild(lb);
+}
+
+// Highlight the current page in the nav.
+document.addEventListener("DOMContentLoaded", function () {
+  const here = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".nav a").forEach((a) => {
+    const href = a.getAttribute("href");
+    if (href && href.endsWith(".html") && href === here) a.classList.add("active");
+  });
+});
 </script>

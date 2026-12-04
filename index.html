@@ -1,42 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+	<title>Jonathan A. Diller</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Home · Jonathan A. Diller</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="sans-shell">
-<div class="shell">
+<body>
 <div class="topbar sans">
   <a class="brand" href="index.html">Jonathan A. Diller</a>
   <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
 </div>
 
+<div class="shell">
 <aside class="sidebar" id="sidebar">
-  <a href="index.html"><img src="images/Jonathan_Diller.jpg" class="portrait" onclick="onClick(this)" alt="Portrait of Jonathan Diller"></a>
-  <div class="name">Jonathan A. Diller</div>
-  <div class="role">Postdoctoral Researcher<br>GRASP Laboratory, UPenn</div>
-
-  <ul class="nav sans">
-    <li><a href="index.html" data-page="index">Home</a></li>
-    <li><a href="research.html" data-page="research">Research</a></li>
-    <li><a href="publications.html" data-page="publications">Publications</a></li>
-    <li><a href="docs/JonathanDillerResume.pdf" target="_blank">CV</a></li>
-  </ul>
-
-  <div class="contact">
-    <p class="email"><i class="fa fa-envelope"></i>diller&nbsp;-at-&nbsp;seas.upenn.edu</p>
-    <ul class="social">
-      <li><a href="https://www.linkedin.com/in/jonathanadiller" target="_blank" class="fa fa-linkedin-square" aria-label="LinkedIn"></a></li>
-      <li><a href="https://scholar.google.com/citations?user=hnUsTqgAAAAJ&hl=en" target="_blank" class="fa fa-graduation-cap" aria-label="Google Scholar"></a></li>
-      <li><a href="https://github.com/JonD07" target="_blank" class="fa fa-github" aria-label="GitHub"></a></li>
-    </ul>
-  </div>
+<div class="sidebar-content">
+	<img src="images/Jonathan_Diller.jpg" class="portrait" onclick="onClick(this)" alt="Portrait of Jonathan Diller">
+	<div class="name">Jonathan A. Diller</div>
+	<div class="role">Postdoctoral Researcher<br>GRASP Laboratory, UPenn</div>
+	<ul class="nav sans">
+		<li><a href="index.html"><b>Home</b></a></li>
+		<li><a href="research.html"><b>Research</b></a></li>
+		<li><a href="publications.html"><b>Publications</b></a></li>
+		<li><a href="docs/JonathanDillerResume.pdf" target="_blank"><b>CV</b></a></li>
+	</ul>
+</div>
+<div class="sidebar-bottom">
+	<p class="email"><i class="fa fa-envelope"></i>diller&nbsp;-at-&nbsp;upenn.edu</p>
+	<ul class="social">
+		<a href="https://www.linkedin.com/in/jonathanadiller" target="_blank" class="fa fa-linkedin-square"></a>
+		<a href="https://scholar.google.com/citations?user=hnUsTqgAAAAJ&amp;hl=en" target="_blank" class="fa fa-graduation-cap"></a>
+		<a href="https://github.com/JonD07" target="_blank" class="fa fa-github"></a>
+	</ul>
+</div>
 </aside>
+
 <main class="content">
-  <div class="content-inner">
+	<div class="content-inner">
 <h1>Bio</h1>
 <p>
 	Hello, my name is Jonathan Diller!
@@ -46,19 +47,19 @@
 </p> 
 <p>
 	In my free time I enjoy skiing, golfing, hiking, and playing video games. I'm also an avid traveler and love to explore new places and try new foods.
-</p>
-  </div>
+</p>	</div>
 </main>
 </div>
 <script>
 // Collapsible research threads: only one open at a time.
 document.addEventListener("DOMContentLoaded", function () {
-  var buttons = document.querySelectorAll(".collapsible");
-  var contents = document.querySelectorAll(".collapsible-content");
-  buttons.forEach(function (button, index) {
-    button.addEventListener("click", function () {
-      var isOpen = contents[index].style.display === "block";
-      contents.forEach(function (content, i) {
+  const buttons = document.querySelectorAll(".collapsible");
+  const contents = document.querySelectorAll(".collapsible-content");
+
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      const isOpen = contents[index].style.display === "block";
+      contents.forEach((content, i) => {
         content.style.display = (i === index && !isOpen) ? "block" : "none";
         buttons[i].classList.toggle("active", i === index && !isOpen);
       });
@@ -68,13 +69,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // Mobile drawer.
 document.addEventListener("DOMContentLoaded", function () {
-  var sidebar = document.getElementById("sidebar");
-  var btn = document.getElementById("menuBtn");
+  const sidebar = document.getElementById("sidebar");
+  const btn = document.getElementById("menuBtn");
   if (btn && sidebar) {
-    btn.addEventListener("click", function () {
-      sidebar.classList.toggle("open");
-    });
-    document.addEventListener("click", function (e) {
+    btn.addEventListener("click", () => sidebar.classList.toggle("open"));
+    document.addEventListener("click", (e) => {
       if (sidebar.classList.contains("open") && !sidebar.contains(e.target) && e.target !== btn) {
         sidebar.classList.remove("open");
       }
@@ -84,23 +83,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // Image lightbox (used by the portrait and research figures).
 function onClick(img) {
-  var lb = document.createElement("div");
+  const lb = document.createElement("div");
   lb.className = "lightbox";
   lb.innerHTML = '<img src="' + img.src + '" alt="' + (img.alt || "") + '">';
-  lb.addEventListener("click", function () { lb.remove(); });
+  lb.addEventListener("click", () => lb.remove());
   document.body.appendChild(lb);
 }
 
 // Highlight the current page in the nav.
 document.addEventListener("DOMContentLoaded", function () {
-  var here = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".nav a[data-page]").forEach(function (a) {
-    if (a.getAttribute("data-page") + ".html" === here) a.classList.add("active");
+  const here = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".nav a").forEach((a) => {
+    const href = a.getAttribute("href");
+    if (href && href.endsWith(".html") && href === here) a.classList.add("active");
   });
 });
 </script>
-<footer class="foot sans">
-  &copy; 2026 Jonathan A. Diller &middot; Last updated December 2026
+
+<footer class="foot">
+	&copy; 2026 Jonathan A. Diller &middot; Last updated December 2026
 </footer>
 </body>
 </html>
