@@ -1,38 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Jonathan Diller</title>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publications · Jonathan A. Diller</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="wrapper">
-<div class="sidebar">
-<div class = "sidebar-content" style="text-align:center">		
-	</class>
-	<img src="images/Jonathan_Diller.jpg" style="width:100%" onclick="onClick(this)" alt="Windows for the atrium">
-	<h3 class="text-align:center" style="font-size:25px; font-weight:bold">Jonathan A. Diller</h3>
-	<ul>
-		<li><a style="text-align:center" href="index.html"><b>Home</b></a></li>
-		<li><a style="text-align:center" href="research.html"><b>Research</b></a></li>
-		<li><a style="text-align:center" href="publications.html"><b>Publications</b></a></li>
-		<li><a style="text-align:center" href="docs/JonathanDillerResume.pdf" target="_blank"><b>CV</b></a></li>
-	</ul>
+<body class="sans-shell">
+<div class="shell">
+<div class="topbar sans">
+  <a class="brand" href="index.html">Jonathan A. Diller</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
 </div>
-<div class = "sidebar-bottom" style="text-align:center">
-	<ul>
-		<p style="margin-bottom:0; margin-top:auto; font-size:16px;"><i class="fa fa-envelope">  diller -at- seas.upenn.edu</i></p>
-	</ul>
-	<ul>
-		<a href="https://www.linkedin.com/in/jonathanadiller" target="_blank" class="fa fa-linkedin-square"></a>
-		<a href="https://scholar.google.com/citations?user=hnUsTqgAAAAJ&hl=en" target="_blank" class="fa fa-graduation-cap"></a>
-		<a href="https://github.com/JonD07" target="_blank" class="fa fa-github"></a>
-	</ul>
-</div>
-</div>
-<div class="main-content">
+
+<aside class="sidebar" id="sidebar">
+  <a href="index.html"><img src="images/Jonathan_Diller.jpg" class="portrait" onclick="onClick(this)" alt="Portrait of Jonathan Diller"></a>
+  <div class="name">Jonathan A. Diller</div>
+  <div class="role">Postdoctoral Researcher<br>GRASP Laboratory, UPenn</div>
+
+  <ul class="nav sans">
+    <li><a href="index.html" data-page="index">Home</a></li>
+    <li><a href="research.html" data-page="research">Research</a></li>
+    <li><a href="publications.html" data-page="publications">Publications</a></li>
+    <li><a href="docs/JonathanDillerResume.pdf" target="_blank">CV</a></li>
+  </ul>
+
+  <div class="contact">
+    <p class="email"><i class="fa fa-envelope"></i>diller&nbsp;-at-&nbsp;seas.upenn.edu</p>
+    <ul class="social">
+      <li><a href="https://www.linkedin.com/in/jonathanadiller" target="_blank" class="fa fa-linkedin-square" aria-label="LinkedIn"></a></li>
+      <li><a href="https://scholar.google.com/citations?user=hnUsTqgAAAAJ&hl=en" target="_blank" class="fa fa-graduation-cap" aria-label="Google Scholar"></a></li>
+      <li><a href="https://github.com/JonD07" target="_blank" class="fa fa-github" aria-label="GitHub"></a></li>
+    </ul>
+  </div>
+</aside>
+<main class="content">
+  <div class="content-inner">
 <h1>Publications</h1>
 <div class="publications">
 
@@ -51,7 +55,7 @@
   <div class="pub-entry">
     <span class="pub-id">[J4]</span>
     <div class="pub-text">
-      <strong>J. Diller</strong>, Q. Han, and M. Desaulniers. “Holistic Framework for Multi-Drone Data Collection in IoT Systems.” ACM Transactions on Internet Technology, 2026.
+      <strong>J. Diller</strong>, Q. Han, and M. Desaulniers. “Holistic Framework for Multi-Drone Data Collection in IoT Systems.” ACM Transactions on Internet of Things, 2026.
 	  <i>[<a href="Pubs/Holistic_Framework_for_Multi-Drone_Data_Collection_in_IoT_Systems.pdf" target="_blank">paper</a>]</i>
     </div>
   </div>
@@ -198,26 +202,61 @@
     </div>
   </div>
 </ul>
-</div></div>
 </div>
-
+  </div>
+</main>
+</div>
 <script>
-	document.addEventListener("DOMContentLoaded", function () {
-	  const buttons = document.querySelectorAll(".collapsible");
-	  const contents = document.querySelectorAll(".collapsible-content");
-	
-	  buttons.forEach((button, index) => {
-		button.addEventListener("click", () => {
-		  contents.forEach((content, i) => {
-			if (i === index) {
-			  content.style.display = content.style.display === "block" ? "none" : "block";
-			} else {
-			  content.style.display = "none";
-			}
-		  });
-		});
-	  });
-	});
+// Collapsible research threads: only one open at a time.
+document.addEventListener("DOMContentLoaded", function () {
+  var buttons = document.querySelectorAll(".collapsible");
+  var contents = document.querySelectorAll(".collapsible-content");
+  buttons.forEach(function (button, index) {
+    button.addEventListener("click", function () {
+      var isOpen = contents[index].style.display === "block";
+      contents.forEach(function (content, i) {
+        content.style.display = (i === index && !isOpen) ? "block" : "none";
+        buttons[i].classList.toggle("active", i === index && !isOpen);
+      });
+    });
+  });
+});
+
+// Mobile drawer.
+document.addEventListener("DOMContentLoaded", function () {
+  var sidebar = document.getElementById("sidebar");
+  var btn = document.getElementById("menuBtn");
+  if (btn && sidebar) {
+    btn.addEventListener("click", function () {
+      sidebar.classList.toggle("open");
+    });
+    document.addEventListener("click", function (e) {
+      if (sidebar.classList.contains("open") && !sidebar.contains(e.target) && e.target !== btn) {
+        sidebar.classList.remove("open");
+      }
+    });
+  }
+});
+
+// Image lightbox (used by the portrait and research figures).
+function onClick(img) {
+  var lb = document.createElement("div");
+  lb.className = "lightbox";
+  lb.innerHTML = '<img src="' + img.src + '" alt="' + (img.alt || "") + '">';
+  lb.addEventListener("click", function () { lb.remove(); });
+  document.body.appendChild(lb);
+}
+
+// Highlight the current page in the nav.
+document.addEventListener("DOMContentLoaded", function () {
+  var here = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".nav a[data-page]").forEach(function (a) {
+    if (a.getAttribute("data-page") + ".html" === here) a.classList.add("active");
+  });
+});
 </script>
+<footer class="foot sans">
+  &copy; 2026 Jonathan A. Diller &middot; Last updated December 2026
+</footer>
 </body>
 </html>
