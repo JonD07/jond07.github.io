@@ -1,5 +1,5 @@
 <script>
-// Collapsible research threads: only one open at a time.
+// Collapsible research threads
 document.addEventListener("DOMContentLoaded", function () {
   const buttons = document.querySelectorAll(".collapsible");
   const contents = document.querySelectorAll(".collapsible-content");
@@ -7,10 +7,8 @@ document.addEventListener("DOMContentLoaded", function () {
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => {
       const isOpen = contents[index].style.display === "block";
-      contents.forEach((content, i) => {
-        content.style.display = (i === index && !isOpen) ? "block" : "none";
-        buttons[i].classList.toggle("active", i === index && !isOpen);
-      });
+      contents[index].style.display = isOpen ? "none" : "block";
+      buttons[index].classList.toggle("active", !isOpen);
     });
   });
 });
