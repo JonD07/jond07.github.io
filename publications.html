@@ -252,6 +252,53 @@ document.addEventListener("DOMContentLoaded", function () {
     if (href && href.endsWith(".html") && href === here) a.classList.add("active");
   });
 });
+
+// LinkedIn post carousel
+document.addEventListener("DOMContentLoaded", function () {
+  const track = document.getElementById("postTrack");
+  const prev = document.getElementById("postPrev");
+  const next = document.getElementById("postNext");
+  if (!track || !prev || !next) return;
+
+  const CARD = 504;   // natural (unscaled) card width incl. 10px padding
+  const GAP = 20;     // CSS gap between cards
+
+  // Size the cards so two of them fit the window, with a floor of
+  // 0.55 zoom so they never get unreadably small on narrow screens.
+  const fitCards = () => {
+    const avail = track.clientWidth - 8;            // minus side padding
+    const target = (avail - GAP) / 2 / CARD;        // two cards per view
+    const zoom = Math.max(0.55, Math.min(0.85, target));
+    track.style.setProperty("--post-zoom", zoom.toFixed(3));
+  };
+
+  // With `zoom`, the layout width is CARD * zoom.
+  const cardStep = () => {
+    const z = parseFloat(getComputedStyle(track).getPropertyValue("--post-zoom")) || 0.75;
+    return CARD * z + GAP;
+  };
+
+  // Tolerance covers the scroller's 4px side padding: snap rests the
+  // first card at scrollLeft = 4, not 0.
+  const atStart = () => track.scrollLeft <= 8;
+  const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+
+  const updateButtons = () => {
+    prev.disabled = atStart();
+    next.disabled = atEnd();
+  };
+
+  fitCards();
+  prev.addEventListener("click", () =>
+    track.scrollBy({ left: -cardStep(), behavior: "smooth" }));
+  next.addEventListener("click", () =>
+    track.scrollBy({ left: cardStep(), behavior: "smooth" }));
+
+  // Keep button state in sync with manual scrolling and swiping.
+  track.addEventListener("scroll", updateButtons);
+  window.addEventListener("resize", () => { fitCards(); updateButtons(); });
+  updateButtons();
+});
 </script>
 
 <footer class="foot">

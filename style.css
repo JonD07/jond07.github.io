@@ -295,58 +295,70 @@ p { margin: 0 0 16px; }
 /* ---------- LinkedIn post carousel ---------- */
 /* Horizontal scrolling window of embedded LinkedIn posts. Each post
    lives in a .post-card; the .post-scroller is the strip that moves.
-   Posts are added by copying a .post-card block in the page HTML. */
+   Posts are added by copying a .post-card block in the page HTML.
+
+   LinkedIn designs its embed for a fixed 504px width, so the card is
+   kept at that natural size and scaled down with `zoom` (set by the
+   carousel script as --post-zoom, sized so two cards fit the window).
+   Narrowing the iframe directly would clip the embed's own layout. */
 .post-scroller-wrap { margin: 0 0 24px; }
 
-.post-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-bottom: 10px;
-}
 .post-hint {
   font-size: 12.5px;
   color: var(--ink-soft);
-  margin-right: auto;
+  margin: 0 0 10px;
 }
+
+/* Viewport frame: the scroller plus the edge arrows overlaying it. */
+.post-view { position: relative; }
+
+/* Edge arrows: overlap the posts at the left/right edges of the
+   window, vertically centered. Translucent at rest so they don't
+   block the view, solid on hover; hidden at the ends of the strip. */
 .post-nav {
-  width: 34px;
-  height: 34px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
-  background: var(--card);
+  background: rgba(255, 255, 255, .78);
   color: var(--accent);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   cursor: pointer;
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
+  box-shadow: var(--shadow);
+  transition: background .15s ease, color .15s ease, border-color .15s ease, opacity .2s ease;
 }
+.post-prev { left: 6px; }
+.post-next { right: 6px; }
 .post-nav:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
 }
 .post-nav:disabled {
-  opacity: .35;
-  cursor: default;
-  background: var(--card);
-  border-color: var(--line);
-  color: var(--ink-soft);
+  opacity: 0;                  /* faded out at the ends of the strip */
+  pointer-events: none;
 }
 
 .post-scroller {
   display: flex;
+  align-items: flex-start;     /* cards keep their own (unequal) heights */
   gap: 20px;
   overflow-x: auto;            /* the scrolling window itself */
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   padding: 4px 4px 14px;       /* room for card shadows and the scrollbar */
+  --post-zoom: 0.75;           /* refined by the carousel script */
 }
 .post-card {
   flex: 0 0 auto;              /* cards keep their natural width */
   scroll-snap-align: start;
-  width: 504px;                /* LinkedIn embed width */
+  width: 504px;                /* LinkedIn embed width (scaled below) */
+  zoom: var(--post-zoom);
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -355,8 +367,7 @@ p { margin: 0 0 16px; }
 }
 .post-card iframe {
   display: block;
-  width: 100%;                 /* shrink with the card on narrow screens */
-  height: 626px;
+  width: 100%;
   border: 0;
   border-radius: 6px;
 }
@@ -454,7 +465,6 @@ p { margin: 0 0 16px; }
   .pub-entry { flex-direction: column; gap: 2px; }
   h1 { font-size: 26px; }
 
-  /* Post carousel: one card fills the phone screen */
-  .post-card { width: 100%; }
-  .post-card iframe { height: 560px; }
+  /* Post carousel: the script fits one card to the phone width. */
+  .post-nav { width: 32px; height: 32px; font-size: 14px; }
 }
