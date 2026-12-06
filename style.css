@@ -185,6 +185,12 @@ h2 {
   color: var(--ink);
   margin: 38px 0 10px;
 }
+h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 19px 0 10px;
+}
 p { margin: 0 0 16px; }
 
 /* ---------- Collapsible research sections ---------- */
@@ -241,6 +247,16 @@ p { margin: 0 0 16px; }
   cursor: pointer;
 }
 
+.center-video {
+  display: block;
+  margin: 14px auto 4px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  padding: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
 /* ---------- Publications: flat list ---------- */
 .publications { margin-top: 8px; }
 .section-title {
@@ -274,6 +290,75 @@ p { margin: 0 0 16px; }
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 13px;
   color: var(--ink-soft);
+}
+
+/* ---------- LinkedIn post carousel ---------- */
+/* Horizontal scrolling window of embedded LinkedIn posts. Each post
+   lives in a .post-card; the .post-scroller is the strip that moves.
+   Posts are added by copying a .post-card block in the page HTML. */
+.post-scroller-wrap { margin: 0 0 24px; }
+
+.post-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.post-hint {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-right: auto;
+}
+.post-nav {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--accent);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.post-nav:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.post-nav:disabled {
+  opacity: .35;
+  cursor: default;
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+.post-scroller {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;            /* the scrolling window itself */
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 4px 14px;       /* room for card shadows and the scrollbar */
+}
+.post-card {
+  flex: 0 0 auto;              /* cards keep their natural width */
+  scroll-snap-align: start;
+  width: 504px;                /* LinkedIn embed width */
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 10px;
+}
+.post-card iframe {
+  display: block;
+  width: 100%;                 /* shrink with the card on narrow screens */
+  height: 626px;
+  border: 0;
+  border-radius: 6px;
 }
 
 /* ---------- Lightbox ---------- */
@@ -368,4 +453,8 @@ p { margin: 0 0 16px; }
   .content { padding: 70px 14px 40px; }
   .pub-entry { flex-direction: column; gap: 2px; }
   h1 { font-size: 26px; }
+
+  /* Post carousel: one card fills the phone screen */
+  .post-card { width: 100%; }
+  .post-card iframe { height: 560px; }
 }

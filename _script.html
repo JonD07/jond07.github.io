@@ -44,4 +44,41 @@ document.addEventListener("DOMContentLoaded", function () {
     if (href && href.endsWith(".html") && href === here) a.classList.add("active");
   });
 });
+
+// LinkedIn post carousel: arrow buttons scroll the strip by one card.
+// Scroll-snap (CSS) keeps a card aligned after every scroll; the
+// buttons disable themselves at the ends of the strip.
+document.addEventListener("DOMContentLoaded", function () {
+  const track = document.getElementById("postTrack");
+  const prev = document.getElementById("postPrev");
+  const next = document.getElementById("postNext");
+  if (!track || !prev || !next) return;
+
+  const step = () => {
+    // Scroll one card (card width + gap), or less if near the end.
+    const card = track.querySelector(".post-card");
+    if (!card) return track.clientWidth;
+    return card.getBoundingClientRect().width + 20; // 20px = CSS gap
+  };
+
+  // Tolerance covers the scroller's 4px side padding: snap rests the
+  // first card at scrollLeft = 4, not 0.
+  const atStart = () => track.scrollLeft <= 8;
+  const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+
+  const updateButtons = () => {
+    prev.disabled = atStart();
+    next.disabled = atEnd();
+  };
+
+  prev.addEventListener("click", () =>
+    track.scrollBy({ left: -step(), behavior: "smooth" }));
+  next.addEventListener("click", () =>
+    track.scrollBy({ left: step(), behavior: "smooth" }));
+
+  // Keep button state in sync with manual scrolling and swiping.
+  track.addEventListener("scroll", updateButtons);
+  window.addEventListener("resize", updateButtons);
+  updateButtons();
+});
 </script>
