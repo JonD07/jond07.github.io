@@ -247,36 +247,35 @@ p { margin: 0 0 16px; }
   cursor: pointer;
 }
 
-/* Embedded videos (YouTube iframe or local <video> file): framed and
-   centered like .center-image. The frame is a block that caps at the
-   player width, so auto margins center it just like images; the player
-   fills the frame and keeps its 16:9 shape on narrow screens. The
-   caption (<p class="media-caption">) sits below the frame, matching
-   the image layout. Wrap the player in <div class="embed-video">. */
 .center-video {
-  margin: 14px 0 4px;
-}
-.embed-video {
   display: block;
-  max-width: 560px;
-  margin: 0 auto 4px;
+  margin: 14px auto 4px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
   padding: 4px;
   background: #fff;
+  cursor: default;   /* not lightboxed like the images */
 }
-.embed-video iframe {
+
+/* ---------- Embedded video (self-hosted .mp4 + YouTube iframe) ----------
+   .center-video supplies the framed card (border, padding, centering);
+   .embed-video is the inner wrapper that constrains the media width and
+   makes it responsive. Videos letterbox inside the 16:9 box (black bars),
+   so any aspect ratio renders correctly. */
+.embed-video {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.embed-video iframe,
+.embed-video video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   height: auto;
-  border-radius: calc(var(--radius) - 3px);
-}
-.embed-video video {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: calc(var(--radius) - 3px);
+  border: 0;
+  border-radius: 4px;
+  background: #000;
 }
 
 /* ---------- Publications: flat list ---------- */

@@ -40,7 +40,7 @@
 	<div class="content-inner">
 <h1>Research</h1>
 <p>
-	I research algorithms and frameworks for self-aware autonomy in robotic and multi-agent systems. This means enabling embodied agents to reason over their own physical capabilities, their environment, and other agents to make reliable decisions in dynamic, resource-constrained settings. I validate these methods through field deployments across agriculture, infrastructure monitoring, disaster response, and defense. In general, my work lies at the intersection of <i>Multi-Agent Planning</i> and <i>Field Robotics</i>. 
+	I research algorithms and frameworks for self-aware autonomy in robotic and multi-agent systems—enabling embodied agents to make intelligent decisions in dynamic, resource-constrained environments by incorporating an understanding of their own physical capabilities, their surroundings, and other agents into the decision-making process. I validate these methods through field deployments in agriculture, infrastructure monitoring, disaster response, and defense. My work sits at the intersection of <i>Multi-Agent Planning</i> and <i>Field Robotics</i>.
 </p>
 
 <h2 class="w3-text-teal">Current Research</h2>
@@ -52,13 +52,15 @@
 	<button class="collapsible">Air-Ground Teaming for Target Search</button>
 	<div class="collapsible-content">
 		<p>
-			This work focuses on collaborative air-ground robot teams for target search while building on my prior work in resource-aware planning. I am investigating the use of semantically driven search priors to allocate sub-regions between aerial and ground platforms by reasoning about target movement and platform mobility. A parallel effort within this thread addresses how to resolve both spatial and semantic uncertainty of discovered targets within partially connected teams. To coordinate these teams, I have also been investigating scheduling algorithms with a focus on quantifying the mission relevance of information based on sensor uncertainty, information age, and discovery novelty. Together, these components will enable air-ground teams to maintain a shared operational picture despite intermittent connectivity, heterogeneous sensing, and dynamic target behavior.
+			This work integrates an awareness of the environment, through semantics and context, into collaborative air-ground teams for target search. Specifically, I am investigating the use of semantically driven search priors to allocate sub-regions between aerial and ground platforms by reasoning about target movement and platform mobility. A parallel thread addresses how to resolve both spatial and semantic uncertainty of discovered targets within partially connected teams. To coordinate these teams, I developed a divergence-oriented data relaying algorithm to schedule communication between teammates based on mission relevance, sensor uncertainty, information age, and discovery novelty. An ongoing effort in this theme seeks to move foundation models onto the robot edge to enable environment-aware navigation and decentralized tasking through natural language.
 		</p>
 		<h3>Related publications:</h3>
 		<ul>
-			<li>J. Diller, F. Cladera, C. J. Taylor, and V. Kumar, &ldquo;LMPath: Language-mediated priors and path generation for aerial exploration,&rdquo; in AI-Driven Safe Aerial Robotics Workshop, 2026.</li>
-			<li>A. K. Srivastava, J. Diller, V. Kumar, and P. Dames, &ldquo;Spatial-semantic uncertainty in VLM-based target search: Balancing exploration and identification,&rdquo; in Workshop on Rethinking Uncertainty for Modern Robotics Paradigms, 2026.</li>
 			<li>J. Diller, F. Cladera, C. J. Taylor, and V. Kumar, &ldquo;DORA: Divergence-oriented data-relay algorithm for partially connected robot teams,&rdquo; submitted to the International Conference on Robotics and Automation (ICRA), 2027.</li>
+			<li>Z. Ravichandran, J. Diller, F. Cladera, V. Murali, G. Pappas, V. Kumar. &ldquo;Actively Resolving Contextual Uncertainty for Underspecified Tasks in Natural Language,&rdquo; in proceedings of the International Symposium of Robotics Research (ISRR), 2026.</li>
+			<li>A. K. Srivastava, J. Diller, V. Kumar, and P. Dames, &ldquo;Spatial-semantic uncertainty in VLM-based target search: Balancing exploration and identification,&rdquo; in Workshop on Rethinking Uncertainty for Modern Robotics Paradigms, 2026.</li>
+			<li>J. Zhang, Y. Wu, G. Shi, J. Diller, G. Sukhatme, and V. Kumar. &ldquo;Multi-Robot Formation Coordination with Verified Agentic LLM Planning,&rdquo; invited for oral presentation at the Workshop on Foundation Models in Multi-Robot Systems, 2026.</li>
+			<li>J. Diller, F. Cladera, C. J. Taylor, and V. Kumar, &ldquo;LMPath: Language-mediated priors and path generation for aerial exploration,&rdquo; in AI-Driven Safe Aerial Robotics Workshop, 2026.</li>
 		</ul>
 		<h3>Related media:</h3>
 		<div class="center-video">
@@ -69,13 +71,24 @@
 		</div>
 		<img src="images/heated-path.jpg" style="width:65%" onclick="onClick(this)" alt="Exploration prior generated using LMPath for air-ground target search" class="center-image">
 		<p class="media-caption"><strong>LMPath exploration prior</strong> Language-mediated prior and candidate search path for aerial exploration to minimize expected time to locate a target.</p>
+		<div class="center-video">
+			<div class="embed-video">
+				<video controls preload="metadata">
+					<source src="videos/nbc_exp.mp4" type="video/mp4">
+				</video>
+			</div>
+			<p class="media-caption"><strong>UAV-UGV Semantic-Geometric Mapping and Tasking.</strong></p>
+		</div>
+		
+		<img src="images/air_ground_HALO.jpg" style="width:65%" onclick="onClick(this)" alt="UAV-UGV team used for semantic-geometric mapping and tasking" class="center-image">
+		<p class="media-caption"><strong>UAV-UGV Team</strong> used for semantic-geometric mapping and tasking in natural language through on-board foundation models.</p>
 	</div>
 
 	<!-- Thread 2 -->
 	<button class="collapsible">Closed-Loop Decision Making in Agricultural Robotics</button>
 	<div class="collapsible-content">
 		<p>
-				This thread investigates how autonomous systems can allocate limited sensing and energy resources to map complex physical phenomena, using precision agriculture as a motivating application. The central question it addresses is: how should robots balance the value of acquiring new information against the physical resources required to obtain it? To tackle this challenge, our cross-disciplinary, multi-institutional is investigating autonomous mapping and treatment of soil acidity. We are designing and constructing an autonomous in situ soil pH sensing platform for a mobile ground robot, enabling direct field measurements without manual sampling. To guide sampling actions during deployment, we are developing adaptive sampling algorithms that can jointly reason about sensing uncertainty, travel cost, sampling budgets, and field geometry.
+				This thread investigates how autonomous systems can allocate limited sensing and energy resources to map complex physical phenomena, using precision agriculture as a motivating application. The central question it addresses is: how should robots balance the value of acquiring new information against the physical resources required to obtain it? To tackle this challenge, our cross-disciplinary, multi-institutional team is investigating autonomous mapping and treatment of soil acidity. We are designing and constructing an autonomous in situ soil pH sensing platform for a mobile ground robot, enabling direct field measurements without manual sampling. To guide sampling actions during deployment, we are developing adaptive sampling algorithms that can jointly reason about sensing uncertainty, travel cost, sampling budgets, and field geometry.
 		</p>
 		<h3>Related publications:</h3>
 		<ul>
@@ -84,6 +97,10 @@
 		<h3>Related media:</h3>
 		<img src="images/RobotPanel.jpg" style="width:65%" onclick="onClick(this)" alt="Autonomous soil sampling robot platform" class="center-image">
 		<p class="media-caption"><strong>Autonomous soil pH sensing platform.</strong> Mobile ground robot with in situ soil sampling hardware for mapping soil acidity in the field.</p>
+		<img src="images/soilbot_phMap.png" style="width:65%" onclick="onClick(this)" alt="Soil pH Map" class="center-image">
+		<p class="media-caption"><strong>Soil pH Map.</strong></p>
+		<img src="images/soilbot_zones.png" style="width:65%" onclick="onClick(this)" alt="Soil zone delineation" class="center-image">
+		<p class="media-caption"><strong>Soil Treatment Zones.</strong> Soil treatment zones identified using soil sampling algorithm.</p>
 	</div>
 
 	<!-- Thread 3 -->
@@ -96,20 +113,6 @@
 		<ul>
 			<li>J. Diller, D. Barnes, R. Bogdanoff, R. Collier, R. Collins, K. Fieldhouse, Y. Gefen, C. Johnson, A. Kodali, B. Kriel, V. Murali, J. Niehaus, M. Sukharev, J. VanPelt, A. Hoogs, V. Kumar, and A. Basharat, &ldquo;REBAR: Reference ethical benchmark for autonomy readiness,&rdquo; submitted to Springer Proceedings in Advanced Robotics, 2026.</li>
 		</ul>
-		<!-- To embed a local video, upload the .mp4 to a "videos/" folder at the
-			repository root (GitHub serves files up to 100 MB, and Git LFS does not
-			work with GitHub Pages, so keep clips small, ideally under ~25 MB),
-			then copy the block below and update the source and caption. Wrapping
-			the <video> in <div class="embed-video"> centers it like the images:
-		<h3>Related media:</h3>
-		<div class="embed-video">
-			<video controls preload="metadata">
-				<source src="videos/my-video.mp4" type="video/mp4">
-				Your browser does not support embedded video.
-			</video>
-		</div>
-		<p class="media-caption"><strong>Video title.</strong> One-sentence description of what the video shows.</p>
-		-->
 	</div>
 </div>
 
