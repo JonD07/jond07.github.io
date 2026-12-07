@@ -247,14 +247,36 @@ p { margin: 0 0 16px; }
   cursor: pointer;
 }
 
+/* Embedded videos (YouTube iframe or local <video> file): framed and
+   centered like .center-image. The frame is a block that caps at the
+   player width, so auto margins center it just like images; the player
+   fills the frame and keeps its 16:9 shape on narrow screens. The
+   caption (<p class="media-caption">) sits below the frame, matching
+   the image layout. Wrap the player in <div class="embed-video">. */
 .center-video {
+  margin: 14px 0 4px;
+}
+.embed-video {
   display: block;
-  margin: 14px auto 4px;
+  max-width: 560px;
+  margin: 0 auto 4px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
   padding: 4px;
   background: #fff;
-  cursor: pointer;
+}
+.embed-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: calc(var(--radius) - 3px);
+}
+.embed-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 3px);
 }
 
 /* ---------- Publications: flat list ---------- */
